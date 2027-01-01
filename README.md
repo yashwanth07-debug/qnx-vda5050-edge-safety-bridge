@@ -187,13 +187,14 @@ JavaScript replay tests. No database, broker, GPU, API key, license or Internet
 connection is needed.
 
 ```sh
-git clone https://github.com/<owner>/qnx-vda5050-edge-safety-bridge.git
+git clone https://github.com/yashwanth07-debug/qnx-vda5050-edge-safety-bridge.git
 cd qnx-vda5050-edge-safety-bridge
 make -C qnx bridge-linux
 ```
 
-(`<owner>` is whichever GitHub account hosts this repository; all paths inside
-the project are relative, so the build works from any clone location.)
+All paths inside the project are relative, so the build works from any clone
+location. No credentials, no network access and no QNX SDK are needed for the
+Linux demo.
 
 ## Demo commands
 
