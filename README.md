@@ -4,6 +4,8 @@
 
 > **Status: Linux simulation prototype. The included QNX adapter is source-level integration preparation. QNX 8.0 compilation and runtime execution were not verified in this environment. This project is not safety-certified and does not control physical robots.**
 
+**▶ [Watch the 2:38 demonstration](docs/media/demo.html)** — narrated walkthrough of the recorded Linux evidence. Hosted copy: <https://yashwanth07-debug.github.io/qnx-vda5050-edge-safety-bridge/>. Linux evidence footage, not QNX footage.
+
 ![Architecture overview — illustrative concept visual, not runtime evidence](docs/images/architecture-overview.png)
 
 *Illustrative concept visual. It is gallery artwork, not runtime evidence and not a QNX execution record. Real screenshots of the running local dashboard are further down in this README.*

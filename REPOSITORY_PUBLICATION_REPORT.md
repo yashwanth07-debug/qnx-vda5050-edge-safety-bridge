@@ -15,15 +15,16 @@
 | Default branch | `main` |
 | Project content commit | `e57c28a9cfa66a89cfe6b0192dd45bca70d91ddf` — `Add professional documentation and project visuals` |
 | Repository tip | `main` at the commit that added this report, `scripts/check-links.py`, `scripts/secret-scan.py` and the regenerated `FILE_MANIFEST.txt`. A commit cannot contain its own SHA: run `git log -1 --format=%H` on `main` to read the exact tip hash |
-| Commits on `main` | 6 (`be7e81a` initial licence commit from repository creation, four project commits, and the publication-report commit) |
-| Files tracked | **138** (137 hashed in `FILE_MANIFEST.txt` plus the manifest itself) |
-| Repository size | ≈ 8.3 MiB working tree, ≈ 7.0 MiB `.git` (measured on the local clone; the GitHub API `size` field reported 0 KB at check time) |
+| Commits on `main` | 7 (GitHub's initial licence commit, four project commits, the publication-report commit, and the demonstration-video commit) |
+| Files tracked | **149** (see the live file count with `git ls-files | wc -l`) |
+| Repository size | ≈ 24 MiB working tree, ≈ 30 MiB `.git` after the demonstration video was added |
 | License | **MIT** (`LICENSE` at root; detected by GitHub as "MIT license") |
 | Description | `A Linux-verified, QNX-targeted safety bridge for VDA5050-style robot commands, fault detection, controlled recovery, and reproducible evidence.` |
 | Topics | `qnx`, `qnx-8`, `vda5050`, `robotics`, `amr`, `agv`, `warehouse-robots`, `robot-safety`, `fault-tolerance`, `safety-engineering`, `real-time-systems`, `c`, `python`, `simulation` |
 | Issues | Enabled |
 | Wiki / Projects | Disabled |
-| Homepage | Not set (no public hosted demo exists) |
+| Homepage | Not set |
+| GitHub Pages (demo video) | <https://yashwanth07-debug.github.io/qnx-vda5050-edge-safety-bridge/> — workflow build, `video/mp4` streaming |
 | Releases | None published |
 
 Commit series on `main`:
@@ -35,7 +36,8 @@ Commit series on `main`:
 | `3b7998a` | `Add reproducible Linux verification and evidence` |
 | `5919755` | `Add QNX target integration preparation` |
 | `e57c28a` | `Add professional documentation and project visuals` |
-| tip | `Add repository publication report and verification helpers` |
+| `93458c2` | `Add repository publication report and verification helpers` |
+| `0e07737` | `Add demonstration video with a browser player page` |
 
 No historical dates were fabricated: all commits carry the real creation time,
 and the original generated-evidence timestamps inside `evidence/` are kept as
@@ -146,6 +148,44 @@ Node.js v20.20.2
 The repository's recorded evidence files were produced on a different Linux host
 (see `submission-evidence/environment.txt`); both are Linux. No QNX toolchain
 existed in either environment.
+
+---
+
+## 2.8 Demonstration video
+
+| Item | Value |
+|---|---|
+| Source upload | 1920×1080, H.264 High + AAC stereo 48 kHz, 158.11 s (2:38), 15.5 MB |
+| Committed copies | `docs/media/edge-safety-bridge-demo-1080p.mp4` (original) and `docs/media/edge-safety-bridge-demo-720p.mp4` (web-optimised: 1280×720, CRF 30, 96 kb/s AAC, `faststart`, 7.2 MB) |
+| Player page | `docs/media/demo.html`, self-contained HTML5 `<video>` with poster and scope warning |
+| Poster | `docs/media/poster.jpg` (frame at 1.5 s; also the README preview image) |
+| README | New "Demonstration video" section plus a top-of-page link |
+| Hosted copy | <https://yashwanth07-debug.github.io/qnx-vda5050-edge-safety-bridge/> via `.github/workflows/pages.yml` (Pages API `build_type: workflow`) |
+
+Playback verified in a headless browser:
+
+| Test | Result |
+|---|---|
+| Local player page (`file://…/docs/media/demo.html`) | `duration 158.11`, 1280×720, `readyState 4`; playback advanced to 3.9 s |
+| Flat GitHub Pages layout (`/tmp/pages-sim/`) | 1280×720, `readyState 4`; seek to 60 s and playback advanced to 63.0 s |
+| Hosted Pages URL, signed out | HTTP 200, `content-type: video/mp4`, `accept-ranges: bytes`; playback advanced to 5.9 s, no console errors |
+| Workflow run | `Publish demonstration video page to GitHub Pages` — completed successfully |
+
+GitHub rendering constraints confirmed empirically while choosing the approach:
+
+- GitHub strips `<video>` tags from Markdown (the rendered README contains no `<video>` element).
+- Repository `.mp4` files are served as `application/octet-stream` and the blob
+  page shows "we can't show files that are this big right now" for 15.5 MB,
+  7.2 MB, 4.0 MB and 3.9 MB files, and no inline player even for a 290 KB clip.
+- Therefore the playable path is the HTML player page (local clone) and the
+  GitHub Pages copy (hosted, correct `video/mp4` MIME type). The README poster
+  image links to the player page.
+
+Content check: the video is a narrated walkthrough of the recorded Linux
+simulator evidence (94/94 tests, 7/7 scenarios, 145 events, peak sampled RSS
+58.1 MiB as stored in `evidence/performance.json`) and states explicitly that
+QNX 8.0 compilation and runtime execution were not completed. It is Linux
+evidence footage, not QNX footage; no QNX result is implied.
 
 ---
 
