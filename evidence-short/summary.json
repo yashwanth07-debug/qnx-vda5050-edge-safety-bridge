@@ -1,0 +1,137 @@
+{
+  "bridge_reasons": {
+    "AWAITING_CONNECTION": 1,
+    "AWAITING_HEARTBEATS": 1,
+    "FLEET_HEARTBEAT": 9,
+    "FLEET_OFFLINE": 1,
+    "FLEET_ONLINE": 2,
+    "FLEET_TIMEOUT": 1,
+    "ORDER_ACCEPTED": 3,
+    "ORDER_RECEIVED": 5,
+    "RECOVERY_CHECKING": 2,
+    "RECOVERY_REQUIRED": 1,
+    "RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED": 2,
+    "ROBOT_HEARTBEAT": 14,
+    "ROBOT_OFFLINE": 1,
+    "ROBOT_ONLINE": 2,
+    "ROBOT_PROCESS_EXIT": 1,
+    "ROBOT_PROCESS_STARTED": 2,
+    "ROBOT_READY": 1,
+    "UNSAFE_SPEED": 1
+  },
+  "build_identifiers": [
+    "prototype-v2-ee1cffe57cac"
+  ],
+  "counts": {
+    "accepted": 3,
+    "failed_recoveries": 0,
+    "held": 2,
+    "recoveries": 2,
+    "rejected": 2,
+    "restarts": 1,
+    "safe_stops": 2,
+    "total_commands": 5
+  },
+  "elapsed_ms": 2152,
+  "events_by_type": {
+    "command_received": 5,
+    "decision": 5,
+    "exit": 5,
+    "fleet_disconnected": 1,
+    "health": 6,
+    "heartbeat": 23,
+    "lifecycle": 4,
+    "marker": 6,
+    "order_json": 5,
+    "process_failed": 1,
+    "process_started": 2,
+    "recovery": 2,
+    "restart": 1,
+    "restart_scheduled": 1,
+    "restart_verified": 1,
+    "spawn": 5,
+    "startup": 1,
+    "telemetry": 14,
+    "watchdog": 1
+  },
+  "final_safety_state": "FAULT",
+  "first_timestamp": "2026-12-26T01:16:27.604Z",
+  "last_timestamp": "2026-12-26T01:16:29.756Z",
+  "policy_versions": [
+    "warehouse-demo-2"
+  ],
+  "qnx_verification": "PENDING \u2014 QNX SDP unavailable; no QNX compilation or execution claimed",
+  "report_version": "2.0",
+  "safety_certification": "None; simulation-only prototype",
+  "scenario_count": 4,
+  "scenario_fail_count": 0,
+  "scenario_pass_count": 4,
+  "scenarios": [
+    {
+      "evidence_event_indices": [
+        16,
+        21
+      ],
+      "evidence_reason_codes": [
+        "ORDER_ACCEPTED"
+      ],
+      "passed": true,
+      "scenario": "A",
+      "supplemental": false,
+      "title": "Valid order",
+      "verification": "acceptance followed by positive simulated travel"
+    },
+    {
+      "evidence_event_indices": [
+        26,
+        28
+      ],
+      "evidence_reason_codes": [
+        "UNSAFE_SPEED"
+      ],
+      "passed": true,
+      "scenario": "B",
+      "supplemental": false,
+      "title": "Unsafe speed",
+      "verification": "native rejection UNSAFE_SPEED"
+    },
+    {
+      "evidence_event_indices": [
+        51,
+        53
+      ],
+      "evidence_reason_codes": [
+        "FLEET_TIMEOUT"
+      ],
+      "passed": true,
+      "scenario": "E",
+      "supplemental": false,
+      "title": "Fleet timeout",
+      "verification": "native fleet timeout and later zero-speed robot telemetry"
+    },
+    {
+      "evidence_event_indices": [
+        76,
+        80,
+        82,
+        83
+      ],
+      "evidence_reason_codes": [
+        "ROBOT_PROCESS_EXIT",
+        "INJECTED_PROCESS_CRASH",
+        "RESTART_HEARTBEAT_VERIFIED"
+      ],
+      "passed": true,
+      "scenario": "G",
+      "supplemental": false,
+      "title": "Robot process failure and restart",
+      "verification": "actual process exit, higher-generation restart and stopped heartbeat"
+    }
+  ],
+  "scope": "Linux development-machine simulation evidence; no physical hardware",
+  "supplemental_count": 0,
+  "supplemental_fail_count": 0,
+  "supplemental_pass_count": 0,
+  "supplemental_scenarios": [],
+  "total_events": 89
+}

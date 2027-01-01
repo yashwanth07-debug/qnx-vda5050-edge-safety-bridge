@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-30T01:24:09.990123+00:00",
+  "tool_paths": {
+    "qcc": null,
+    "q++": null,
+    "qemu-system-x86_64": null,
+    "qemu-system-aarch64": null,
+    "cc": "/usr/bin/cc",
+    "make": "/usr/bin/make",
+    "python3": "python3",
+    "node": "node"
+  },
+  "standard_sdk_locations_matches": {
+    "/opt/qnx*": [],
+    "/usr/local/qnx*": [],
+    "/usr/qnx*": [],
+    "$HOME/qnx*": [],
+    "$HOME/qnx800*": []
+  },
+  "sdk_environment_variables_set": {
+    "QNX_HOST": false,
+    "QNX_TARGET": false,
+    "QNX_CONFIGURATION": false
+  },
+  "dev_kvm_exists": false,
+  "status": "NOT VERIFIED — licensed QNX SDP 8.0, qcc, an authorized target image and QEMU were not available in this environment",
+  "qnx_compilation_executed": false,
+  "qnx_runtime_executed": false,
+  "note": "No proprietary or credential files searched; no SDK/guest installed or downloaded."
+}

@@ -1,0 +1,134 @@
+make: Entering directory '<project>/qnx'
+make: Nothing to be done for 'all'.
+make: Leaving directory '<project>/qnx'
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+{
+  "scope": "Linux development machine only; not QNX real-time timing",
+  "repeated_runs": 3,
+  "interactive": {
+    "lab_start_to_first_healthy_heartbeat_ms": {
+      "samples": 3,
+      "min": 50.795,
+      "median": 55.136,
+      "max": 70.998
+    },
+    "dashboard_bind_to_http_200_state_ms": {
+      "samples": 3,
+      "min": 4.143,
+      "median": 7.824,
+      "max": 8.258
+    },
+    "valid_order_request_to_observed_accept_ms": {
+      "samples": 3,
+      "min": 18.868,
+      "median": 21.361,
+      "max": 22.716
+    }
+  },
+  "repeated_demo": {
+    "runs": [
+      {
+        "run": 1,
+        "wall_ms": 4017.907,
+        "events": 140,
+        "event_log_bytes": 120842,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ]
+      },
+      {
+        "run": 2,
+        "wall_ms": 4023.207,
+        "events": 140,
+        "event_log_bytes": 120869,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ]
+      },
+      {
+        "run": 3,
+        "wall_ms": 4108.183,
+        "events": 143,
+        "event_log_bytes": 123560,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ]
+      }
+    ],
+    "scenario_result_signatures_match": true,
+    "command_received_to_decision_log_ms": {
+      "samples": 24,
+      "min": 0,
+      "median": 0.0,
+      "max": 2
+    },
+    "event_log_growth_bytes_total": 365271,
+    "event_log_bytes_per_independent_run": {
+      "samples": 3,
+      "min": 120842,
+      "median": 120869,
+      "max": 123560
+    }
+  },
+  "test_suite": {
+    "measured": false
+  },
+  "performance_run_total_wall_ms": 12772.41,
+  "resource_cpu_user_seconds": 2.386,
+  "resource_cpu_system_seconds": 0.78,
+  "memory": {
+    "sample_interval_ms": 20,
+    "samples": 564,
+    "peak_tree_rss_kib": 41528,
+    "peak_observed_process_count": 4,
+    "rusage_max_individual_child_rss_kib": 25472,
+    "note": "Sampled sum of resident pages across benchmark parent and descendants; shared pages may be counted more than once and transient peaks may be missed. Linux ru_maxrss is a maximum individual child value, not an aggregate."
+  },
+  "disk": {
+    "files": 90,
+    "apparent_bytes": 871731,
+    "allocated_bytes": 1101824,
+    "excluded_directories": [
+      ".git",
+      "__pycache__",
+      "backups",
+      "baseline",
+      "release"
+    ]
+  },
+  "notes": [
+    "Wall timing includes host scheduling, process pipes and local Python orchestration.",
+    "Command log delta uses millisecond supervisor receipt timestamps (quantized, zero is possible).",
+    "Repeated demos use separate temporary logs, never append indefinitely to the default evidence log.",
+    "No QNX SDK, hardware, MQTT broker, external network, or benchmark dependency installed."
+  ]
+}

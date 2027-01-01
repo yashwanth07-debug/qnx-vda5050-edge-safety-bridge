@@ -1,0 +1,1 @@
+PASS real CLI + local HTTP dashboard: observed ['HOLD', 'PASS', 'REJECT', 'SAFE_STOP'] ; final SAFE_STOP; 7 required scenario results + H freeze

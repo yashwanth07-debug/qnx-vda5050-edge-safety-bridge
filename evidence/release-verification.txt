@@ -1,0 +1,30 @@
+Independent final-presentation release-candidate extraction (separate temporary directory).
+Source manifest verified. Native binary absent before build.
+----------------------------------------------------------------------
+Ran 94 tests in 34.501s
+
+OK
+make: Entering directory '<extracted-project>/qnx'
+make: Nothing to be done for 'all'.
+make: Leaving directory '<extracted-project>/qnx'
+Dashboard: http://127.0.0.1:39921
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+SCENARIOS 7/7 PASSED
+Evidence and SHA-256 manifest: evidence/report.html
+PASS recorded dashboard: final SAFE_STOP; all 7 scenario badges; replay PASS and REJECT.
+PASS actual recorded evidence: A–G + supplemental H replay, native lifecycle/outcomes/reasons, distinct crash/freeze, timeline, 8 counters, restart verification, all 10 controls disabled offline.
+PASS real CLI + local HTTP dashboard: observed ['HOLD', 'PASS', 'REJECT', 'SAFE_STOP'] ; final SAFE_STOP; 7 required scenario results + H freeze
+Evidence manifest and JSON/CSV/HTML content verified.
+events.csv: OK
+events.jsonl: OK
+report.html: OK
+scenario-results.json: OK
+summary.json: OK
+Independent extraction verification passed; no QNX execution is claimed.

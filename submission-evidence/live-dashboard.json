@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "tests/check_live_demo.py"
+  ],
+  "started_utc": "2026-12-30T01:24:40.732107+00:00",
+  "completed_utc": "2026-12-30T01:24:46.806840+00:00",
+  "elapsed_seconds": 6.075,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 24292
+}

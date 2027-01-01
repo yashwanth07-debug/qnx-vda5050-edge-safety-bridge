@@ -1,0 +1,2 @@
+PASS recorded dashboard: final SAFE_STOP; all 7 scenario badges; replay PASS and REJECT.
+PASS actual recorded evidence: A–G + supplemental H replay, native lifecycle/outcomes/reasons, distinct crash/freeze, timeline, 8 counters, restart verification, all 10 controls disabled offline.

@@ -1,0 +1,142 @@
+make: Entering directory '<project>/qnx'
+make: Nothing to be done for 'all'.
+make: Leaving directory '<project>/qnx'
+test_allowed_noop (test_bridge.LiveTests.test_allowed_noop) ... ok
+test_bad_robot_generation (test_bridge.LiveTests.test_bad_robot_generation) ... ok
+test_blocked_zone (test_bridge.LiveTests.test_blocked_zone) ... ok
+test_dashboard_http (test_bridge.LiveTests.test_dashboard_http) ... ok
+test_duplicate_action (test_bridge.LiveTests.test_duplicate_action) ... ok
+test_edge_topology (test_bridge.LiveTests.test_edge_topology) ... ok
+test_emergency_stop (test_bridge.LiveTests.test_emergency_stop) ... ok
+test_future (test_bridge.LiveTests.test_future) ... ok
+test_invalid_robot_state (test_bridge.LiveTests.test_invalid_robot_state) ... ok
+test_low_battery (test_bridge.LiveTests.test_low_battery) ... ok
+test_malformed_order (test_bridge.LiveTests.test_malformed_order) ... ok
+test_no_live_order_replacement (test_bridge.LiveTests.test_no_live_order_replacement) ... ok
+test_order_update_unsupported (test_bridge.LiveTests.test_order_update_unsupported) ... ok
+test_repeated_order_id (test_bridge.LiveTests.test_repeated_order_id) ... ok
+test_replay (test_bridge.LiveTests.test_replay) ... ok
+test_robot_heartbeat_timeout (test_bridge.LiveTests.test_robot_heartbeat_timeout) ... ok
+test_sequence (test_bridge.LiveTests.test_sequence) ... ok
+test_seven_scenarios (test_bridge.LiveTests.test_seven_scenarios) ... PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+ok
+test_stale_active (test_bridge.LiveTests.test_stale_active) ... ok
+test_unknown_action (test_bridge.LiveTests.test_unknown_action) ... ok
+test_unreleased (test_bridge.LiveTests.test_unreleased) ... ok
+test_bad_json_duplicate_key (test_bridge.ProtocolTests.test_bad_json_duplicate_key) ... ok
+test_bad_json_nan (test_bridge.ProtocolTests.test_bad_json_nan) ... ok
+test_fractional_speed_unrepresentable (test_bridge.ProtocolTests.test_fractional_speed_unrepresentable) ... ok
+test_invalid_policy (test_bridge.ProtocolTests.test_invalid_policy) ... ok
+test_non_boolean (test_bridge.ProtocolTests.test_non_boolean) ... ok
+test_non_utc_timestamp (test_bridge.ProtocolTests.test_non_utc_timestamp) ... ok
+test_normalization (test_bridge.ProtocolTests.test_normalization) ... ok
+test_parameter_action_unsupported (test_bridge.ProtocolTests.test_parameter_action_unsupported) ... ok
+test_target_mismatch (test_bridge.ProtocolTests.test_target_mismatch) ... ok
+test_unknown_fields (test_bridge.ProtocolTests.test_unknown_fields) ... ok
+test_accept_allowlisted_action (test_dashboard_api.DashboardBoundaryTests.test_accept_allowlisted_action)
+The API forwards exactly the expected simulation call, not shell input. ... ok
+test_controls_disabled_during_run_or_after_shutdown (test_dashboard_api.DashboardBoundaryTests.test_controls_disabled_during_run_or_after_shutdown) ... ok
+test_csv_and_html_injection_safe (test_dashboard_api.DashboardBoundaryTests.test_csv_and_html_injection_safe)
+Event content is data, not spreadsheet formulas or embedded scripts. ... ok
+test_export_bundle_integrity (test_dashboard_api.DashboardBoundaryTests.test_export_bundle_integrity)
+ZIP contains JSON/CSV/HTML and hashes of exact bytes from one snapshot. ... ok
+test_exports_full_bounded_journal_not_live_tail (test_dashboard_api.DashboardBoundaryTests.test_exports_full_bounded_journal_not_live_tail)
+The full export retains events beyond the API's recent 1,000-event window. ... ok
+test_fetch_site_cross_origin (test_dashboard_api.DashboardBoundaryTests.test_fetch_site_cross_origin) ... ok
+test_form_content_type_rejected (test_dashboard_api.DashboardBoundaryTests.test_form_content_type_rejected) ... ok
+test_invalid_host_is_denied (test_dashboard_api.DashboardBoundaryTests.test_invalid_host_is_denied)
+Reject DNS-rebinding/non-loopback Host before exposing state. ... ok
+test_invalid_json_and_duplicate_fields (test_dashboard_api.DashboardBoundaryTests.test_invalid_json_and_duplicate_fields) ... ok
+test_loopback_and_state (test_dashboard_api.DashboardBoundaryTests.test_loopback_and_state)
+Server binds only IPv4 loopback and returns actual snapshot shape. ... ok
+test_missing_csrf_or_other_origin (test_dashboard_api.DashboardBoundaryTests.test_missing_csrf_or_other_origin)
+Cross-site requests cannot invoke simulator controls. ... ok
+test_paths_not_exposed (test_dashboard_api.DashboardBoundaryTests.test_paths_not_exposed)
+The HTTP API never serves file paths supplied by the caller. ... ok
+test_rate_limit (test_dashboard_api.DashboardBoundaryTests.test_rate_limit)
+Bound the dashboard submission path independently of native rate limit. ... ok
+test_simulation_only (test_dashboard_api.DashboardBoundaryTests.test_simulation_only) ... ok
+test_size_limit (test_dashboard_api.DashboardBoundaryTests.test_size_limit) ... ok
+test_unknown_and_injected_actions_rejected (test_dashboard_api.DashboardBoundaryTests.test_unknown_and_injected_actions_rejected)
+Allowlist blocks arbitrary commands and additional arguments. ... ok
+test_interactive_control_and_freeze_reset (test_dashboard_live.NativeDashboardControlsTest.test_interactive_control_and_freeze_reset)
+POSTs actuate only the isolated simulation, with native decisions and a safe verified restart. ... ok
+test_all_format_totals_and_hashes_cross_checked (test_evidence.EvidenceTests.test_all_format_totals_and_hashes_cross_checked) ... ok
+test_bad_reference_and_cross_scenario_claim (test_evidence.EvidenceTests.test_bad_reference_and_cross_scenario_claim) ... ok
+test_corrupt_json_and_torn_line_rejected (test_evidence.EvidenceTests.test_corrupt_json_and_torn_line_rejected) ... ok
+test_false_success_cannot_be_claimed (test_evidence.EvidenceTests.test_false_success_cannot_be_claimed) ... ok
+test_freeze_proof_rejects_missing_timeout_or_wrong_generation (test_evidence.EvidenceTests.test_freeze_proof_rejects_missing_timeout_or_wrong_generation) ... ok
+test_freeze_supplemental_verified_but_not_eighth_required (test_evidence.EvidenceTests.test_freeze_supplemental_verified_but_not_eighth_required) ... ok
+test_full_report_generated_from_events_and_deterministic (test_evidence.EvidenceTests.test_full_report_generated_from_events_and_deterministic) ... ok
+test_manifest_detects_tampering (test_evidence.EvidenceTests.test_manifest_detects_tampering) ... ok
+test_missing_required_event_field (test_evidence.EvidenceTests.test_missing_required_event_field) ... ok
+test_nonmonotonic_sequence_and_duplicate_ids_rejected (test_evidence.EvidenceTests.test_nonmonotonic_sequence_and_duplicate_ids_rejected) ... ok
+test_process_restart_requires_new_stopped_generation (test_evidence.EvidenceTests.test_process_restart_requires_new_stopped_generation) ... ok
+test_recovery_requires_actual_recovery_before_acceptance (test_evidence.EvidenceTests.test_recovery_requires_actual_recovery_before_acceptance) ... ok
+test_rehashed_falsified_summary_detected_semantically (test_evidence.EvidenceTests.test_rehashed_falsified_summary_detected_semantically) ... ok
+test_report_escapes_user_fields_and_csv_formula_guard (test_evidence.EvidenceTests.test_report_escapes_user_fields_and_csv_formula_guard) ... ok
+test_short_subset_only_explicitly_allowed (test_evidence.EvidenceTests.test_short_subset_only_explicitly_allowed) ... ok
+test_timestamp_must_be_utc (test_evidence.EvidenceTests.test_timestamp_must_be_utc) ... ok
+test_all_eight_lifecycle_states_observed (test_lifecycle_exhaustive.FreezeTests.test_all_eight_lifecycle_states_observed) ... PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+ok
+test_operator_reset_restarts_session_budget (test_lifecycle_exhaustive.FreezeTests.test_operator_reset_restarts_session_budget) ... ok
+test_recovery_denied_after_emergency_stop (test_lifecycle_exhaustive.FreezeTests.test_recovery_denied_after_emergency_stop) ... ok
+test_repeated_freezes_and_backoff_limit (test_lifecycle_exhaustive.FreezeTests.test_repeated_freezes_and_backoff_limit) ... ok
+test_all_64_native_transitions_and_fail_closed_behavior (test_lifecycle_exhaustive.MatrixTests.test_all_64_native_transitions_and_fail_closed_behavior) ... ok
+test_local_json_transport (test_product_v2.ModelTests.test_local_json_transport) ... ok
+test_mqtt_explicit_unavailable (test_product_v2.ModelTests.test_mqtt_explicit_unavailable) ... ok
+test_restart_policy_exponential_and_exhaustion (test_product_v2.ModelTests.test_restart_policy_exponential_and_exhaustion) ... ok
+test_stdio_transport (test_product_v2.ModelTests.test_stdio_transport) ... ok
+test_untrusted_target_position (test_product_v2.ModelTests.test_untrusted_target_position) ... ok
+test_valid_target_position (test_product_v2.ModelTests.test_valid_target_position) ... ok
+test_duplicate_not_only_previous (test_product_v2.ProductLiveTests.test_duplicate_not_only_previous) ... ok
+test_freeze_restarts_only_owned_process (test_product_v2.ProductLiveTests.test_freeze_restarts_only_owned_process) ... ok
+test_healthy_no_restart (test_product_v2.ProductLiveTests.test_healthy_no_restart) ... ok
+test_instant_pause_does_not_resume (test_product_v2.ProductLiveTests.test_instant_pause_does_not_resume) ... ok
+test_invalid_instant_action (test_product_v2.ProductLiveTests.test_invalid_instant_action) ... ok
+test_large_input_rejected (test_product_v2.ProductLiveTests.test_large_input_rejected) ... ok
+test_malformed_json_preserved (test_product_v2.ProductLiveTests.test_malformed_json_preserved) ... ok
+test_malformed_order_fields_preserved (test_product_v2.ProductLiveTests.test_malformed_order_fields_preserved) ... ok
+test_out_of_order_header (test_product_v2.ProductLiveTests.test_out_of_order_header) ... ok
+test_rate_limited_order_stream (test_product_v2.ProductLiveTests.test_rate_limited_order_stream) ... ok
+test_recovery_after_restart_needs_fresh_order (test_product_v2.ProductLiveTests.test_recovery_after_restart_needs_fresh_order) ... ok
+test_rejection_metadata (test_product_v2.ProductLiveTests.test_rejection_metadata) ... ok
+test_repeat_crashes_exhaust_budget (test_product_v2.ProductLiveTests.test_repeat_crashes_exhaust_budget) ... ok
+test_repeat_demo_deterministic_decision_codes (test_product_v2.ProductLiveTests.test_repeat_demo_deterministic_decision_codes) ... PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+ok
+test_reset_is_logged_and_stopped (test_product_v2.ProductLiveTests.test_reset_is_logged_and_stopped) ... ok
+test_simulated_position_and_publish (test_product_v2.ProductLiveTests.test_simulated_position_and_publish) ... ok
+test_slow_mode (test_product_v2.ProductLiveTests.test_slow_mode) ... ok
+test_stuck_mode_causes_stop (test_product_v2.ProductLiveTests.test_stuck_mode_causes_stop) ... ok
+test_transition_lifecycle (test_product_v2.ProductLiveTests.test_transition_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 94 tests in 33.066s
+
+OK

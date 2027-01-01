@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/demo.sh",
+    "--once",
+    "--port",
+    "0",
+    "--evidence-dir",
+    "<fresh-evidence>"
+  ],
+  "started_utc": "2026-12-30T01:24:36.492722+00:00",
+  "completed_utc": "2026-12-30T01:24:40.679903+00:00",
+  "elapsed_seconds": 4.187,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 23936
+}

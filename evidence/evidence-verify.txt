@@ -1,0 +1,6 @@
+Evidence manifest and JSON/CSV/HTML content verified.
+events.csv: OK
+events.jsonl: OK
+report.html: OK
+scenario-results.json: OK
+summary.json: OK

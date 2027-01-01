@@ -1,0 +1,107 @@
+{
+  "disk": {
+    "allocated_bytes": 1110016,
+    "apparent_bytes": 878143,
+    "excluded_directories": [
+      ".git",
+      "__pycache__",
+      "backups",
+      "baseline",
+      "release"
+    ],
+    "files": 90
+  },
+  "interactive": {
+    "dashboard_bind_to_http_200_state_ms": {
+      "max": 10.152,
+      "median": 7.023,
+      "min": 3.627,
+      "samples": 3
+    },
+    "lab_start_to_first_healthy_heartbeat_ms": {
+      "max": 92.083,
+      "median": 35.036,
+      "min": 32.751,
+      "samples": 3
+    },
+    "valid_order_request_to_observed_accept_ms": {
+      "max": 22.746,
+      "median": 19.791,
+      "min": 16.76,
+      "samples": 3
+    }
+  },
+  "memory": {
+    "note": "Sampled sum of resident pages across benchmark parent and descendants; shared pages may be counted more than once and transient peaks may be missed. Linux ru_maxrss is a maximum individual child value, not an aggregate.",
+    "peak_observed_process_count": 4,
+    "peak_tree_rss_kib": 59512,
+    "rusage_max_individual_child_rss_kib": 25216,
+    "sample_interval_ms": 20,
+    "samples": 592
+  },
+  "notes": [
+    "Wall timing includes host scheduling, process pipes and local Python orchestration.",
+    "Command log delta uses millisecond supervisor receipt timestamps (quantized, zero is possible).",
+    "Repeated demos use separate temporary logs, never append indefinitely to the default evidence log.",
+    "No QNX SDK, hardware, MQTT broker, external network, or benchmark dependency installed."
+  ],
+  "performance_run_total_wall_ms": 12490.438,
+  "repeated_demo": {
+    "command_received_to_decision_log_ms": {
+      "max": 1,
+      "median": 0.0,
+      "min": 0,
+      "samples": 24
+    },
+    "event_log_bytes_per_independent_run": {
+      "max": 126176,
+      "median": 123508,
+      "min": 120847,
+      "samples": 3
+    },
+    "event_log_growth_bytes_total": 370531,
+    "runs": [
+      {
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ],
+        "event_log_bytes": 126176,
+        "events": 146,
+        "run": 1,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "wall_ms": 4167.403
+      },
+      {
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ],
+        "event_log_bytes": 123508,
+        "events": 143,
+        "run": 2,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "wall_ms": 4020.226
+      },
+      {
+        "build_identifiers": [
+          "prototype-v2-ee1cffe57cac"
+        ],
+        "event_log_bytes": 120847,
+        "events": 140,
+        "run": 3,
+        "scenario_pass_count": 7,
+        "supplemental_pass_count": 1,
+        "wall_ms": 3828.732
+      }
+    ],
+    "scenario_result_signatures_match": true
+  },
+  "repeated_runs": 3,
+  "resource_cpu_system_seconds": 0.537,
+  "resource_cpu_user_seconds": 1.366,
+  "scope": "Linux development machine only; not QNX real-time timing",
+  "test_suite": {
+    "measured": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./scripts/test.sh"
+  ],
+  "started_utc": "2026-12-30T01:23:56.582774+00:00",
+  "completed_utc": "2026-12-30T01:24:35.871860+00:00",
+  "elapsed_seconds": 39.289,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 31160
+}

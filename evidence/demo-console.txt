@@ -1,0 +1,14 @@
+make: Entering directory '<project>/qnx'
+cc -std=c11 -O2 -Wall -Wextra -Werror -o bridge-linux linux_main.c safety_bridge.c command_validator.c safety_policy.c heartbeat.c watchdog.c state_machine.c event_codes.c
+make: Leaving directory '<project>/qnx'
+Dashboard: http://127.0.0.1:40475
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS C: RESTRICTED_ZONE
+PASS D: LATE_COMMAND
+PASS E: FLEET_TIMEOUT, telemetry
+PASS F: RECOVERY_REQUIRED, RECOVERY_CHECKING, RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED, ORDER_ACCEPTED, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+PASS H (supplemental): actual process freeze, heartbeat timeout, bounded verified restart
+SCENARIOS 7/7 PASSED
+Evidence and SHA-256 manifest: evidence/report.html

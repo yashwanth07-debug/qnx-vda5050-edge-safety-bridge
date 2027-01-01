@@ -1,0 +1,10 @@
+make: Entering directory '<project>/qnx'
+make: Nothing to be done for 'all'.
+make: Leaving directory '<project>/qnx'
+Dashboard: http://127.0.0.1:42963
+PASS A: ORDER_ACCEPTED, telemetry
+PASS B: UNSAFE_SPEED, telemetry
+PASS E: FLEET_TIMEOUT, telemetry
+PASS G: ROBOT_PROCESS_EXIT, INJECTED_PROCESS_CRASH, telemetry, RESTART_HEARTBEAT_VERIFIED
+SCENARIOS 4/4 PASSED
+Evidence and SHA-256 manifest: evidence-short/report.html

@@ -1,0 +1,8 @@
+Original v1 baseline (preserved separately), before product-v2 changes:
+Ran 31 tests in 8.439s
+
+OK
+PASS real CLI + local HTTP dashboard: observed ['HOLD', 'PASS', 'REJECT', 'SAFE_STOP'] ; final SAFE_STOP; 7 scenario results
+PASS recorded dashboard: final SAFE_STOP; all 7 scenario badges; replay PASS and REJECT.
+
+Original archive backup retained; original source unchanged. Current baseline memory measurement unavailable.

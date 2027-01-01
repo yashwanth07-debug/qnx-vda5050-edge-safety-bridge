@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "scripts/performance.py",
+    "--runs",
+    "3",
+    "--skip-tests",
+    "--output",
+    "<work>/performance-results.json"
+  ],
+  "started_utc": "2026-12-30T01:24:48.310640+00:00",
+  "completed_utc": "2026-12-30T01:25:01.389867+00:00",
+  "elapsed_seconds": 13.079,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 42696
+}

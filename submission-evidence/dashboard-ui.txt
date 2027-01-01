@@ -1,0 +1,1 @@
+PASS recorded dashboard: final SAFE_STOP; all 7 scenario badges; replay PASS and REJECT.

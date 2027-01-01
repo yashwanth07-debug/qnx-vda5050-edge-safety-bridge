@@ -1,0 +1,211 @@
+{
+  "bridge_reasons": {
+    "AWAITING_CONNECTION": 1,
+    "AWAITING_HEARTBEATS": 1,
+    "FLEET_HEARTBEAT": 21,
+    "FLEET_OFFLINE": 1,
+    "FLEET_ONLINE": 2,
+    "FLEET_TIMEOUT": 1,
+    "LATE_COMMAND": 1,
+    "ORDER_ACCEPTED": 4,
+    "ORDER_RECEIVED": 8,
+    "RECOVERY_CHECKING": 5,
+    "RECOVERY_REQUIRED": 1,
+    "RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED": 5,
+    "RESTRICTED_ZONE": 1,
+    "ROBOT_HEARTBEAT": 21,
+    "ROBOT_HEARTBEAT_TIMEOUT": 1,
+    "ROBOT_OFFLINE": 2,
+    "ROBOT_ONLINE": 3,
+    "ROBOT_PROCESS_EXIT": 2,
+    "ROBOT_PROCESS_STARTED": 3,
+    "ROBOT_READY": 1,
+    "UNSAFE_SPEED": 1
+  },
+  "build_identifiers": [
+    "prototype-v2-ee1cffe57cac"
+  ],
+  "counts": {
+    "accepted": 4,
+    "failed_recoveries": 0,
+    "held": 5,
+    "recoveries": 5,
+    "rejected": 4,
+    "restarts": 2,
+    "safe_stops": 4,
+    "total_commands": 8
+  },
+  "elapsed_ms": 4143,
+  "events_by_type": {
+    "command_received": 8,
+    "decision": 8,
+    "exit": 6,
+    "fleet_disconnected": 1,
+    "health": 8,
+    "heartbeat": 42,
+    "lifecycle": 7,
+    "marker": 9,
+    "order_json": 8,
+    "process_failed": 2,
+    "process_freeze": 1,
+    "process_started": 3,
+    "process_unresponsive": 1,
+    "recovery": 5,
+    "restart": 2,
+    "restart_scheduled": 2,
+    "restart_verified": 2,
+    "spawn": 6,
+    "startup": 1,
+    "telemetry": 21,
+    "watchdog": 2
+  },
+  "final_safety_state": "FAULT",
+  "first_timestamp": "2026-12-26T01:15:03.064Z",
+  "last_timestamp": "2026-12-26T01:15:07.206Z",
+  "policy_versions": [
+    "warehouse-demo-2"
+  ],
+  "qnx_verification": "PENDING \u2014 QNX SDP unavailable; no QNX compilation or execution claimed",
+  "report_version": "2.0",
+  "safety_certification": "None; simulation-only prototype",
+  "scenario_count": 7,
+  "scenario_fail_count": 0,
+  "scenario_pass_count": 7,
+  "scenarios": [
+    {
+      "evidence_event_indices": [
+        16,
+        21
+      ],
+      "evidence_reason_codes": [
+        "ORDER_ACCEPTED"
+      ],
+      "passed": true,
+      "scenario": "A",
+      "supplemental": false,
+      "title": "Valid order",
+      "verification": "acceptance followed by positive simulated travel"
+    },
+    {
+      "evidence_event_indices": [
+        26,
+        28
+      ],
+      "evidence_reason_codes": [
+        "UNSAFE_SPEED"
+      ],
+      "passed": true,
+      "scenario": "B",
+      "supplemental": false,
+      "title": "Unsafe speed",
+      "verification": "native rejection UNSAFE_SPEED"
+    },
+    {
+      "evidence_event_indices": [
+        38
+      ],
+      "evidence_reason_codes": [
+        "RESTRICTED_ZONE"
+      ],
+      "passed": true,
+      "scenario": "C",
+      "supplemental": false,
+      "title": "Restricted zone",
+      "verification": "native rejection RESTRICTED_ZONE"
+    },
+    {
+      "evidence_event_indices": [
+        47
+      ],
+      "evidence_reason_codes": [
+        "LATE_COMMAND"
+      ],
+      "passed": true,
+      "scenario": "D",
+      "supplemental": false,
+      "title": "Late command",
+      "verification": "native rejection LATE_COMMAND"
+    },
+    {
+      "evidence_event_indices": [
+        72,
+        76
+      ],
+      "evidence_reason_codes": [
+        "FLEET_TIMEOUT"
+      ],
+      "passed": true,
+      "scenario": "E",
+      "supplemental": false,
+      "title": "Fleet timeout",
+      "verification": "native fleet timeout and later zero-speed robot telemetry"
+    },
+    {
+      "evidence_event_indices": [
+        84,
+        87,
+        88,
+        91,
+        93
+      ],
+      "evidence_reason_codes": [
+        "RECOVERY_REQUIRED",
+        "RECOVERY_CHECKING",
+        "RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED",
+        "ORDER_ACCEPTED"
+      ],
+      "passed": true,
+      "scenario": "F",
+      "supplemental": false,
+      "title": "Validated recovery",
+      "verification": "latched denial, verified recovery, later accept and movement"
+    },
+    {
+      "evidence_event_indices": [
+        98,
+        102,
+        105,
+        106
+      ],
+      "evidence_reason_codes": [
+        "ROBOT_PROCESS_EXIT",
+        "INJECTED_PROCESS_CRASH",
+        "RESTART_HEARTBEAT_VERIFIED"
+      ],
+      "passed": true,
+      "scenario": "G",
+      "supplemental": false,
+      "title": "Robot process failure and restart",
+      "verification": "actual process exit, higher-generation restart and stopped heartbeat"
+    }
+  ],
+  "scope": "Linux development-machine simulation evidence; no physical hardware",
+  "supplemental_count": 1,
+  "supplemental_fail_count": 0,
+  "supplemental_pass_count": 1,
+  "supplemental_scenarios": [
+    {
+      "evidence_event_indices": [
+        121,
+        126,
+        129,
+        136,
+        138,
+        139
+      ],
+      "evidence_reason_codes": [
+        "INJECTED_FREEZE",
+        "ROBOT_HEARTBEAT_TIMEOUT",
+        "HEARTBEAT_MISSED_OR_FROZEN",
+        "HEARTBEAT_MISSED_OR_FROZEN",
+        "RESTART_HEARTBEAT_VERIFIED"
+      ],
+      "passed": true,
+      "scenario": "H",
+      "supplemental": true,
+      "title": "Frozen robot process and verified restart",
+      "verification": "injected process freeze, native timeout to stopped state, unresponsive supervision, newer generation stopped and verified"
+    }
+  ],
+  "total_events": 145
+}

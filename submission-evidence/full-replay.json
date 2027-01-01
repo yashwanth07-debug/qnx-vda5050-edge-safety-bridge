@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "tests/dashboard-full-replay-test.cjs"
+  ],
+  "started_utc": "2026-12-30T01:24:47.217839+00:00",
+  "completed_utc": "2026-12-30T01:24:47.483246+00:00",
+  "elapsed_seconds": 0.265,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 42696
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "A",
+    "passed": true,
+    "evidence_event_indices": [
+      16,
+      21
+    ]
+  },
+  {
+    "scenario": "B",
+    "passed": true,
+    "evidence_event_indices": [
+      26,
+      27
+    ]
+  },
+  {
+    "scenario": "C",
+    "passed": true,
+    "evidence_event_indices": [
+      35
+    ]
+  },
+  {
+    "scenario": "D",
+    "passed": true,
+    "evidence_event_indices": [
+      44
+    ]
+  },
+  {
+    "scenario": "E",
+    "passed": true,
+    "evidence_event_indices": [
+      69,
+      71
+    ]
+  },
+  {
+    "scenario": "F",
+    "passed": true,
+    "evidence_event_indices": [
+      79,
+      82,
+      83,
+      86,
+      88
+    ]
+  },
+  {
+    "scenario": "G",
+    "passed": true,
+    "evidence_event_indices": [
+      93,
+      97,
+      100,
+      101
+    ]
+  },
+  {
+    "scenario": "H",
+    "supplemental": true,
+    "passed": true,
+    "evidence_event_indices": [
+      116,
+      121,
+      124,
+      131,
+      133,
+      134
+    ]
+  }
+]

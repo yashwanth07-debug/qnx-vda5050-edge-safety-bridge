@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/generate-report.sh",
+    "evidence-short",
+    "--short",
+    "--verify"
+  ],
+  "started_utc": "2026-12-30T01:24:47.751161+00:00",
+  "completed_utc": "2026-12-30T01:24:47.975345+00:00",
+  "elapsed_seconds": 0.224,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_individual_child_rss_kib": 12928
+}
