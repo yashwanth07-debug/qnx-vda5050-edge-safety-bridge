@@ -142,6 +142,33 @@ not real-time guarantees and not safety certification. Raw output is in
 `performance.json`, `report.html`, `manifest.sha256`) and
 `submission-evidence/`.
 
+## Demonstration video
+
+[![Watch the demonstration — 2:38 narrated walkthrough of the recorded Linux evidence](docs/media/poster.jpg)](docs/media/demo.html)
+
+**▶ [Open the player page](docs/media/demo.html)** — 2:38, 1280×720, H.264/AAC,
+7.2 MB, plays in the browser with sound.
+
+The video is a narrated walkthrough of the **recorded Linux simulator evidence**
+in `evidence/` and `submission-evidence/`: the problem, the local validation
+flow, scenarios A–G plus the supplemental freeze scenario, and the honest scope
+(Linux verified, QNX still pending). It is Linux evidence footage, **not** QNX
+footage, and it is not a live QNX run.
+
+> GitHub strips raw `<video>` tags from Markdown and serves repository `.mp4`
+> files as downloads rather than inline playback, so the player is a small
+> self-contained HTML page. A hosted copy is published by
+> `.github/workflows/pages.yml` on GitHub Pages at
+> <https://yashwanth07-debug.github.io/qnx-vda5050-edge-safety-bridge/>.
+> The original 1080p upload is also kept at
+> [`docs/media/edge-safety-bridge-demo-1080p.mp4`](docs/media/edge-safety-bridge-demo-1080p.mp4).
+
+The recording plan that the video follows is
+[submission/demo-script-under-3-minutes.md](submission/demo-script-under-3-minutes.md).
+The underlying evidence can be re-verified with `./scripts/test.sh`,
+`./scripts/demo.sh --once --port 0 --evidence-dir /tmp/edge-review-evidence` and
+`./scripts/generate-report.sh evidence --verify`.
+
 ## QNX relationship
 
 The project is **QNX-targeted**, and this is stated precisely:
