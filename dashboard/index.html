@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="bridge-csrf" id="bridgeCsrf" content="__BRIDGE_CSRF__">
+<title>QNX VDA5050 Edge Safety Bridge | Operations</title>
+<style>
+:root{color-scheme:dark;--bg:#080f19;--panel:#111d2c;--panel2:#0d1724;--line:#26394e;--text:#eff5fc;--muted:#9bacbf;--green:#48e3a3;--amber:#ffc76d;--red:#fc7b86;--blue:#77aeff;--purple:#b4a2ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#15283b 0%,var(--bg) 35%);color:var(--text);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1500px;margin:auto;padding:24px 28px 34px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{height:45px;width:45px;display:grid;place-items:center;border-radius:10px;border:1px solid #355780;background:#172d46}
+.brandmark svg{width:25px;height:25px}.eyebrow,.label{text-transform:uppercase;letter-spacing:1.35px;font-size:10px;font-weight:750;color:var(--muted)}
+h1{font-size:23px;letter-spacing:-.7px;margin:2px 0 0;font-weight:760}h2{font-size:15px;letter-spacing:.1px;margin:0;font-weight:720}h3{font-size:12px;margin:0;color:var(--muted);font-weight:650}
+small,.muted{color:var(--muted)}.tag{background:#14253a;border:1px solid #345476;padding:7px 11px;border-radius:6px;color:var(--blue);font-size:10px;font-weight:750;letter-spacing:1px}.tag:before{content:"●";font-size:8px;margin-right:6px}
+.notice{display:flex;align-items:center;gap:10px;padding:10px 13px;margin:0 0 18px;border:1px solid #69502d;border-left:4px solid var(--amber);border-radius:6px;background:#2c251a;color:#f1d6ae;font-size:12px}
+.notice strong{color:var(--amber);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}.card,.panel{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:9px;padding:16px;min-width:0}
+.card{position:relative;border-top:2px solid #36516b}.card.primary{border-top-color:var(--blue)}.card .value{font-size:24px;letter-spacing:-.5px;font-weight:760;line-height:1.25;margin:6px 0 5px;overflow-wrap:anywhere}
+.card small{display:block;font-size:11px;min-height:1.4em;overflow:hidden;text-overflow:ellipsis}.value{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.grid.wide{grid-template-columns:minmax(0,2fr) minmax(290px,1fr)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panelhead small{font-size:11px}.sectionline{border-top:1px solid var(--line);margin:15px 0 13px}
+.PASS,.ACCEPT,.READY,.MOVING,.ok{color:var(--green)}.REJECT,.SAFE_STOP,.FAULT,.OFFLINE,.bad{color:var(--red)}.HOLD,.RECOVERING,.INIT,.warning{color:var(--amber)}.tone{color:var(--blue)}
+.value.PASS,.value.ACCEPT{color:#48e3a3}.value.REJECT{color:#ff9c83}.value.HOLD{color:#ffc76d}.value.SAFE_STOP{color:#ff667b}.value.FAULT{color:#ff8ee7}.value.RECOVERING{color:#88bfff}.value.OFFLINE{color:#9bacbf}
+.brand small{display:block;max-width:920px;line-height:1.5;margin-top:5px}.card small+small{margin-top:3px}.notice{flex-wrap:wrap}.decisionbox .value{padding:5px 8px;border-left:3px solid currentColor;border-radius:4px;background:#131f2e}
+.rail{height:9px;background:#24344a;border-radius:10px;overflow:hidden;margin:10px 0}.rail>span{display:block;background:linear-gradient(90deg,#397ad6,#76c9f5);height:100%;width:0;transition:width .18s}
+svg.map{display:block;width:100%;max-height:245px;background:#0a1522;border:1px solid #203349;border-radius:7px}.legend{margin:9px 0;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.motionstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.motionstat{padding:9px;border:1px solid #293b50;border-radius:6px;background:#0d1a28}.motionstat strong{display:block;color:var(--text);font-size:17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 13px;margin:0}dt{color:var(--muted);font-size:12px}dd{margin:0;text-align:right;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.decisionbox{background:#0b1521;border:1px solid #2a405a;border-radius:7px;padding:12px;margin:8px 0 12px;display:flex;align-items:center;gap:15px}.decisionbox .value{font-size:24px;font-weight:800;line-height:1.2}.decisionbox small{display:block;overflow-wrap:anywhere}
+.controlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ctrl,button,.export{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:37px;background:#1b2c41;color:var(--text);border:1px solid #37506a;border-radius:6px;padding:8px 10px;text-align:center;text-decoration:none;cursor:pointer;font-size:12px;font-weight:650;line-height:1.3}
+button:hover,.export:hover{background:#274462;border-color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button:disabled{opacity:.42;cursor:not-allowed;background:#151e2b;color:#a0acb9}.ctrl.danger{border-color:#69434b;color:#ffadb4}.ctrl.good{border-color:#2b6852;color:#74e3b2}.ctrl.reset{grid-column:1/-1}.control-note{color:var(--muted);font-size:11px;margin:10px 0 0;min-height:1.4em}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{border:1px solid #293d54;border-radius:7px;padding:10px;background:#0b1825}.metric strong{font-size:21px;display:block;margin-bottom:2px;line-height:1.25;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--muted)}
+.exports{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.exports[hidden]{display:none}.exports a{min-height:32px;font-size:11px}.export.primary{background:#173454;border-color:#3a67a0;color:#c2dcff}
+.timeline{overflow:auto;max-height:470px;border:1px solid #293b50;border-radius:6px}.timeline table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;min-width:650px}.timeline th{position:sticky;top:0;background:#142335;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;z-index:1}.timeline th,.timeline td{padding:10px 8px;border-bottom:1px solid #24354a;vertical-align:top}.timeline th:first-child,.timeline td:first-child{text-align:right;width:45px;font-variant-numeric:tabular-nums}.timeline td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}.timeline td:last-child{overflow-wrap:anywhere}.timeline tr:nth-child(even){background:#111d2b}.timeline tr:hover{background:#17273b}.timeline td strong{display:block;font-size:12px}.timeline td small{font-size:10px}
+.scenario-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.scenario{margin:0;min-width:0;border:1px solid #293b50;background:#0d1927;padding:8px 9px;border-radius:5px;display:flex;justify-content:space-between;gap:7px;font-size:11px}.scenario span{min-width:0}.scenario strong{font-size:10px;white-space:nowrap}
+.replay{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.replay input{flex:1;min-width:130px;accent-color:var(--blue)}.replay small{font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:11px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid,.grid.wide{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card.primary{grid-column:1/-1}.card .value{font-size:20px}.panel,.card{padding:12px}.notice{display:block}.notice strong{display:block;margin-bottom:4px}h1{font-size:19px}.brandmark{width:37px;height:37px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-list{grid-template-columns:1fr}.motionstats{grid-template-columns:1fr}.controlgrid{grid-template-columns:1fr}.decisionbox{gap:9px}}
+@media(prefers-reduced-motion:reduce){.rail>span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 9v8c0 5-5 9-11 12C10 26 5 22 5 17V9Z" fill="none" stroke="#a7d3ff" stroke-width="2.1"/><path d="m10 16 4 4 8-9" fill="none" stroke="#48e3a3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><div class="eyebrow">Warehouse operations / Edge control</div><h1>QNX VDA5050 Edge Safety Bridge</h1><small>A local deterministic safety boundary for autonomous warehouse robots. It validates fleet commands, blocks unsafe or stale actions, detects process failure, and forces a controlled safe state during communication or robot faults.</small><!-- VDA5050 Safety Bridge: legacy smoke-test identifier --></div>
+  </div>
+  <span class="tag" id="viewMode">CONNECTING</span>
+</header>
+<p class="notice"><strong>Linux simulation prototype</strong><span>Not safety-certified · QNX verification pending · No physical robot · No QNX compilation or execution claimed. Full VDA5050 and MQTT support are future work.</span></p>
+
+<section id="replay" class="panel" style="display:none;margin-bottom:14px">
+  <div class="replay"><button id="play" type="button">▶ Replay evidence</button><label class="visually-hidden" for="seek">Replay event</label><input id="seek" type="range" min="0" max="1" value="1"><small id="replayPos">Final result</small></div>
+</section>
+<section class="cards" aria-label="System status">
+  <article class="card primary"><div class="label">Safety lifecycle</div><div id="safetyState" class="value HOLD">INIT</div><small id="safetyNote">Waiting for simulator</small></article>
+  <article class="card"><div class="label">Fleet manager</div><div id="fleet" class="value warning">—</div><small id="fleetAge">Heartbeat —</small></article>
+  <article class="card"><div class="label">Robot connection / state</div><div id="robot" class="value warning">—</div><small id="robotAge">Heartbeat —</small><small id="robotStateSummary">Robot mode —</small></article>
+  <article class="card"><div class="label">Watchdog</div><div id="watchdog" class="value warning">—</div><small id="watchdogNote">Restart policy —</small></article>
+  <article class="card"><div class="label">Bridge process</div><div id="bridgeStatus" class="value warning">—</div><small id="build">Linux native C · build —</small></article>
+</section>
+
+<div class="grid wide">
+  <section class="panel">
+    <div class="panelhead"><h2>Warehouse route / robot telemetry</h2><small>Simulated linear route</small></div>
+    <svg class="map" viewBox="0 0 700 224" role="img" aria-label="Illustrative warehouse topology: dock to aisle to pack. Restricted branch denied. Position telemetry shown separately below.">
+      <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1c2f43" stroke-width=".8"/></pattern></defs>
+      <rect width="700" height="224" rx="8" fill="url(#grid)"/>
+      <rect x="276" y="12" width="148" height="70" rx="8" fill="#40252e" stroke="#fc7b86" stroke-dasharray="6 4"/><text x="350" y="42" fill="#ffc2c8" text-anchor="middle" font-size="13" font-weight="700">RESTRICTED</text><text x="350" y="61" fill="#fc7b86" text-anchor="middle" font-size="11">DENIED BY POLICY</text>
+      <path d="M116 160H584" fill="none" stroke="#48e3a3" opacity=".65" stroke-width="4" stroke-dasharray="10 7"/><path d="M350 122V82" fill="none" stroke="#fc7b86" stroke-width="3" stroke-dasharray="7 4"/>
+      <g fill="#14352f" stroke="#48e3a3" stroke-width="1.7"><rect x="42" y="125" width="148" height="73" rx="7"/><rect x="276" y="125" width="148" height="73" rx="7"/><rect x="510" y="125" width="148" height="73" rx="7"/></g>
+      <g fill="#d7ffeb" text-anchor="middle" font-size="15" font-weight="750"><text x="116" y="157">DOCK</text><text x="350" y="157">AISLE</text><text x="584" y="157">PACK</text></g>
+      <g fill="#81c9ad" text-anchor="middle" font-size="10"><text x="116" y="175">NODE 01</text><text x="350" y="175">NODE 02</text><text x="584" y="175">NODE 03</text></g>
+    </svg>
+    <div class="legend"><span class="ok">● Allowed route</span><span class="bad">● Restricted zone</span><span>Topology schematic, not a physical positioning estimate.</span></div>
+    <div class="motionstats">
+      <div class="motionstat"><div class="label">Simulated position</div><strong id="position">—</strong></div>
+      <div class="motionstat"><div class="label">Target</div><strong id="targetPosition">—</strong></div>
+      <div class="motionstat"><div class="label">Speed</div><strong id="speed">0.00 m/s</strong></div>
+    </div>
+    <div class="rail" aria-hidden="true"><span id="progress"></span></div>
+    <small id="progressNote">Simulated cumulative travel: <strong id="distance">0.000 m</strong> (not a physical position estimate)</small>
+    <div class="sectionline"></div>
+    <dl>
+      <dt>Robot ID</dt><dd id="robotId">—</dd>
+      <dt>Process generation / PID</dt><dd id="generation">—</dd>
+      <dt>Latest process incident</dt><dd id="processIncident">—</dd>
+      <dt>Restart verification</dt><dd id="restartProof">—</dd>
+      <dt>Battery</dt><dd id="battery">—</dd>
+      <dt>Current action</dt><dd id="currentAction">—</dd>
+      <dt>Current order</dt><dd id="currentOrder">—</dd>
+      <dt>Simulation mode</dt><dd id="robotMode">—</dd>
+      <dt>Emergency stop</dt><dd id="estop">—</dd>
+      <dt>Obstacle / blocked zone</dt><dd id="blocked">—</dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><h2>Safety decision</h2><small>Native policy outcome</small></div>
+    <div class="decisionbox"><div><div id="decisionLabel" class="value HOLD">HOLD</div><small>Outcome <span id="state">HOLD</span></small></div><div><strong id="reason">Waiting for state</strong><small id="humanReason">No command received</small></div></div>
+    <dl>
+      <dt>Policy rule</dt><dd id="policyRule">—</dd>
+      <dt>Policy version</dt><dd id="policyVersion">—</dd>
+      <dt>Decision timestamp</dt><dd id="decisionTime">—</dd>
+      <dt>Previous → resulting state</dt><dd id="transition">—</dd>
+      <dt>Order header</dt><dd id="header">—</dd>
+      <dt>Validated order</dt><dd id="order">—</dd>
+      <dt>Recovery latch</dt><dd id="latch">—</dd>
+      <dt>Command age / lease</dt><dd id="lease">—</dd>
+    </dl>
+    <div class="sectionline"></div>
+    <div class="panelhead"><h2>Scenario controls</h2><small>Manual simulation</small></div>
+    <div class="controlgrid" id="controls">
+      <button class="ctrl good" id="valid_order" type="button">Valid Order</button>
+      <button class="ctrl danger" id="unsafe_speed" type="button">Unsafe Speed</button>
+      <button class="ctrl danger" id="restricted_zone" type="button">Restricted Zone</button>
+      <button class="ctrl danger" id="late_order" type="button">Late Command</button>
+      <button class="ctrl danger" id="disconnect_fleet" type="button">Disconnect Fleet</button>
+      <button class="ctrl" id="reconnect_fleet" type="button">Reconnect Fleet</button>
+      <button class="ctrl" id="recover" type="button">Recover Robot</button>
+      <button class="ctrl danger" id="crash_robot" type="button">Crash Robot</button>
+      <button class="ctrl danger" id="freeze_robot" type="button">Freeze Robot</button>
+      <button class="ctrl reset" id="reset_simulation" type="button">Reset Session</button>
+    </div>
+    <p id="actionNote" class="control-note" role="status" aria-live="polite">Controls unavailable until live simulation is ready.</p>
+    <small>Reconnect alone never permits movement. Submit a fresh, valid order after recovery.</small>
+  </section>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <div class="panelhead"><h2>Evidence counters</h2><small id="counterScope">Current log</small></div>
+    <div class="metrics">
+      <div class="metric"><strong id="totalCommands">0</strong><span>Total commands</span></div>
+      <div class="metric"><strong class="ok" id="accepted">0</strong><span>Accepted</span></div>
+      <div class="metric"><strong class="bad" id="rejected">0</strong><span>Rejected</span></div>
+      <div class="metric"><strong class="warning" id="held">0</strong><span>Held</span></div>
+      <div class="metric"><strong class="bad" id="safeStops">0</strong><span>Safe stops</span></div>
+      <div class="metric"><strong id="restarts">0</strong><span>Restarts</span></div>
+      <div class="metric"><strong class="ok" id="recoveries">0</strong><span>Recoveries</span></div>
+      <div class="metric"><strong class="bad" id="failedRecoveries">0</strong><span>Failed recoveries</span></div>
+    </div>
+    <div class="exports" id="exports"><a class="export" href="/exports/snapshot.json" download>JSON evidence</a><a class="export" href="/exports/events.csv" download>CSV event log</a><a class="export" href="/exports/report.html" download>HTML replay</a><a class="export primary" href="/exports/evidence.zip" download>ZIP + SHA-256 manifest</a></div>
+    <p id="exportStatus" class="control-note">Downloads capture the full bounded journal at request time. The live timeline shows recent events. The ZIP hashes all included artifacts from one snapshot.</p>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><h2>Automated scenario results</h2><small>Linux execution evidence</small></div>
+    <div class="scenario-list" id="scenarios"><span class="muted">Waiting for runner</span></div>
+    <p id="supplementalFreeze" class="control-note">H · Supplemental freeze verification: not recorded</p>
+    <p class="control-note">PASS labels are based on recorded scenario assertions, not an operator's safety certification.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panelhead"><h2>Event timeline <small id="count"></small></h2><button id="toggle" type="button">Show heartbeats</button></div>
+  <div class="timeline"><table><thead><tr><th>#</th><th>Timestamp / elapsed</th><th>Source</th><th>Safety state</th><th>Decision / event</th><th>Reason / details</th></tr></thead><tbody id="timeline"></tbody></table></div>
+</section>
+<footer class="foot"><span>Native C policy engine · bounded VDA5050-style adapter · simulated process isolation</span><span>Loopback-only dashboard · no external resources</span></footer>
+</main>
+<script id="offline-data" type="application/json">null</script>
+<script>
+const by=id=>document.getElementById(id);
+const offline=JSON.parse(by("offline-data").textContent);
+let current=null,showHeartbeats=false,lastDecision=null,busy=false,apiOnline=false;
+const labels=["Valid order","Unsafe speed","Restricted zone","Late command","Fleet disconnect","Recovery","Process failure"];
+const reasons=["ORDER_ACCEPTED","UNSAFE_SPEED","RESTRICTED_ZONE","LATE_COMMAND","FLEET_TIMEOUT","RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED","ROBOT_PROCESS_EXIT"];
+const actionIds=["valid_order","unsafe_speed","restricted_zone","late_order","disconnect_fleet","reconnect_fleet","recover","crash_robot","freeze_robot","reset_simulation"];
+const describe={
+ "ORDER_ACCEPTED":"Command passed native policy validation.",
+ "UNSAFE_SPEED":"Requested speed exceeds the configured limit.",
+ "RESTRICTED_ZONE":"The route enters a restricted zone.",
+ "LATE_COMMAND":"Command timestamp is outside the permitted age.",
+ "FLEET_TIMEOUT":"Fleet heartbeat timed out. Motion permission was withdrawn.",
+ "ROBOT_HEARTBEAT_TIMEOUT":"Robot heartbeat timed out.",
+ "ROBOT_PROCESS_EXIT":"Owned simulator process exited. Motion permission withdrawn.",
+ "RECOVERY_REQUIRED":"Recovery must be validated before a fresh order.",
+ "RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED":"Recovery conditions validated. A fresh order is still required.",
+ "ESTOP_ACTIVE":"Emergency stop inhibits motion.",
+ "LOW_BATTERY":"Robot battery is below the policy threshold."
+};
+function display(v){if(v===null||v===undefined||v==="")return "—";if(typeof v==="object")return JSON.stringify(v);return String(v)}
+function set(id,v,cls){const el=by(id);el.textContent=display(v);if(cls)el.className="value "+cls}
+function num(v){return typeof v==="number"&&Number.isFinite(v)?v:null}
+function meters(v){const n=num(v);return n===null?display(v):n.toFixed(3)+" m"}
+function milliseconds(v){return num(v)===null||v<0?"—":String(Math.round(v))+" ms"}
+function age(v){return num(v)===null||v<0?"Heartbeat —":"Heartbeat "+Math.round(v)+" ms ago"}
+function oldType(e){return e.event||e.event_type||""}
+function eventType(e){return e.event_type||e.event||""}
+function reasonCode(e){return e.reason_code||e.reason||""}
+function source(e){return e.source_component||e.source||""}
+function eventIndex(e){return e.index??e.monotonic_sequence??e.sequence??e.seq??0}
+function stamp(e){
+ const v=e.timestamp??e.time_ms;
+ if(typeof v==="number"&&v>1e11){try{return new Date(v).toISOString().replace("T"," ").replace("Z"," UTC")}catch(_){return display(v)}}
+ if(typeof v==="string")return v.replace("T"," ").replace("Z"," UTC");
+ return num(e.elapsed_ms)===null?"—":"Monotonic "+e.elapsed_ms+" ms";
+}
+function lifecycle(b){
+ if(b.safety_state)return b.safety_state;
+ // Older evidence has only the native legacy outcome, no separate lifecycle.
+ return ({PASS:"MOVING",REJECT:"HOLD",SAFE_STOP:"SAFE_STOP",HOLD:"HOLD"})[b.state]||b.state||"INIT";
+}
+function decisionOf(e,b){
+ if(e?.decision&&e.decision!=="NONE")return e.decision==="PASS"?"ACCEPT":e.decision;
+ if(e?.event==="decision"&&reasonCode(e)==="RECOVERY_REQUIRED")return "REJECT";
+ const compatible=e?.state||b.state||"HOLD";
+ return compatible==="PASS"?"ACCEPT":compatible;
+}
+function important(e){return ["decision","watchdog","recovery","recovery_denied","process_failed","startup","recovery_failed","restart_limit"].includes(oldType(e))||["decision","watchdog","recovery","recovery_denied","process_failed","startup","recovery_failed","restart_limit"].includes(eventType(e))||(["ACCEPT","REJECT","HOLD","SAFE_STOP"].includes(e.decision)&&!["heartbeat","telemetry","health"].includes(oldType(e)))}
+function cell(row,value,cls){const e=document.createElement("td");e.textContent=display(value);if(cls)e.className=cls;row.append(e)}
+function counts(data,events){
+ const raw=data.summary?.counts||data.summary?.counters||data.summary||{};
+ const count=t=>events.filter(e=>oldType(e)===t).length;
+ const countDecision=d=>events.filter(e=>e.decision===d).length;
+ // The canonical counts use the same recorded events as the supervisor.
+ const fallback={totalCommands:count("command_received")||count("order_json"),accepted:countDecision("ACCEPT"),rejected:countDecision("REJECT"),held:countDecision("HOLD"),safeStops:countDecision("SAFE_STOP"),restarts:count("restart"),recoveries:count("recovery"),failedRecoveries:count("recovery_denied")+count("restart_limit_exceeded")};
+ const aliases={totalCommands:["total_commands","commands","command_count"],accepted:["accepted","accepted_commands"],rejected:["rejected","rejected_commands"],held:["held","holds"],safeStops:["safe_stops","safestops"],restarts:["restarts","restart_count"],recoveries:["recoveries","recovery_count"],failedRecoveries:["failed_recoveries","recovery_failures"]};
+ let fromSummary=0;
+ for(const [key,names] of Object.entries(aliases)){
+  const found=names.map(n=>raw[n]).find(v=>num(v)!==null);
+  if(found!==undefined){fallback[key]=found;fromSummary++}
+ }
+ const truncated=(data.total_events??events.length)>events.length;
+ by("counterScope").textContent=fromSummary===8?"Total logged events":truncated?"Retained events only":"Current log";
+ return fallback;
+}
+function enableControls(data){
+ const active=!offline&&apiOnline&&data?.simulation_only===true&&data?.running&&data?.accept_controls!==false&&!busy;
+ for(const id of actionIds)by(id).disabled=!active;
+ if(offline){by("actionNote").textContent="Recorded replay. Controls are disabled.";by("exports").hidden=true;by("exportStatus").textContent="This is a portable offline replay of captured evidence."}
+ else if(!active&&!busy)by("actionNote").textContent=data?.running?"Automated run active, or local control unavailable.":"Simulation complete or disconnected. Start the interactive demo to operate.";
+ return active;
+}
+function render(data){
+ current=data;const b=data.bridge||{},r=data.robot||{},events=data.events||[];
+ let lc=lifecycle(b);
+ set("safetyState",lc,lc);set("safetyNote",b.safety_state?"Native safety lifecycle":"Legacy evidence outcome (inferred lifecycle)");
+ const notable=events.filter(important);if(notable.length)lastDecision=notable.at(-1);else if(offline)lastDecision=null;
+ const d=lastDecision||b;
+ // Retain legacy state ID for compatibility with recorded test tools. Display
+ // ACCEPT in a separate human explanation, when legacy data only says PASS.
+ const decision=decisionOf(d,b);
+ const compat=b.state||d.state||decision;
+ set("state",compat||"HOLD");set("decisionLabel",decision,decision);
+ set("reason",reasonCode(d)||reasonCode(b)||"Waiting");
+ set("humanReason",d.human_reason||d.message||describe[reasonCode(d)]|| (decision==="ACCEPT"?"ACCEPT — simulation command validated.":display(decision)));
+ set("policyRule",d.policy_rule||d.failed_policy||d.policy||"—");
+ set("policyVersion",d.policy_version||b.policy_version||"—");
+ set("decisionTime",stamp(d));set("transition",display(d.previous_state)+" → "+display(d.new_state||d.safety_state||d.state));
+ set("fleet",b.fleet_ok?"ONLINE":"OFFLINE",b.fleet_ok?"ok":"bad");
+ set("robot",b.robot_ok?"ONLINE":"OFFLINE",b.robot_ok?"ok":"bad");
+ set("fleetAge",age(b.fleet_heartbeat_age_ms??b.fleet_age_ms));set("robotAge",age(r.heartbeat_age_ms??b.robot_heartbeat_age_ms??b.heartbeat_age_ms));
+ const wd=b.watchdog_status||data.watchdog?.status||(b.latched?"LATCHED":b.robot_ok&&b.fleet_ok?"MONITORING":"WAITING");
+ set("watchdog",wd,b.latched||wd==="FAULT"||wd==="LIMIT_REACHED"?"bad":wd==="MONITORING"?"ok":"warning");
+ const restartCount=b.restart_count??data.watchdog?.restart_count??data.restart_count;
+ const restartLimit=b.restart_limit??data.watchdog?.restart_limit??data.restart_limit;
+ set("watchdogNote","Restarts: "+display(restartCount)+" / "+display(restartLimit));
+ set("bridgeStatus",offline?"RECORDED":data.running?(b.state?"ACTIVE":"STARTING"):"STOPPED",offline?"tone":data.running?"ok":"warning");
+ set("build","Linux native C · "+display(b.build_identifier||b.build_id||data.build_identifier));
+ const speed=num(r.speed_mm_s);const speedText=speed===null?(num(r.speed)===null?"—":r.speed.toFixed(2)+" m/s"):(speed/1000).toFixed(2)+" m/s";set("speed",speedText+(b.robot_ok===false&&speedText!=="—"?" · last report":""));
+ const position=r.position_m??r.position,target=r.target_position_m??r.target_position;
+ set("position",meters(position)+(b.robot_ok===false&&position!==undefined?" · last report":""));set("targetPosition",meters(target));
+ const dist=num(r.distance_m);set("distance",dist===null?"—":dist.toFixed(3)+" m");
+ const progress=num(position)!==null&&num(target)!==null&&target>0?Math.max(0,Math.min(100,position/target*100)):null;
+ by("progress").style.width=(progress??0)+"%";
+ set("robotId",r.robot_id||b.robot_id||r.serialNumber||"sim-001");
+ const pid=r.pid??r.process_id??b.robot_pid;set("generation",display(r.generation??b.generation)+" / "+display(pid));
+ const incidents=events.filter(e=>["process_unresponsive","process_exit","process_freeze","restart_scheduled","process_failed"].includes(oldType(e))&&(e.process==="robot"||source(e)==="bridge"||oldType(e)==="process_freeze"));
+ const latest=incidents.at(-1);
+ const code=latest&&reasonCode(latest);
+ const priorCrash=events.filter(e=>reasonCode(e)==="INJECTED_PROCESS_CRASH").at(-1);
+ const priorFreeze=events.filter(e=>["INJECTED_FREEZE","HEARTBEAT_MISSED_OR_FROZEN"].includes(reasonCode(e))).at(-1);
+ const incident=(priorFreeze&&(!priorCrash||eventIndex(priorFreeze)>eventIndex(priorCrash)))?"Heartbeat missed / freeze detected":priorCrash?"Robot process crashed":code?code:"—";
+ set("processIncident",incident+(latest&&code?" · "+code:""));
+ const proof=events.filter(e=>oldType(e)==="restart_verified").at(-1);
+ set("restartProof",proof?"Heartbeat verified · generation "+display(proof.generation)+" · PID "+display(proof.pid):"Not recorded");
+ set("currentOrder",r.current_order??b.order_id??b.order);set("currentAction",r.current_action??r.action);
+ set("robotStateSummary","Robot mode: "+display(r.mode));set("robotMode",r.mode||"—");set("battery",num(r.battery??r.battery_level)===null?"—":String(r.battery??r.battery_level)+"%");
+ set("estop",r.estop===undefined?display(b.estop===undefined?null:b.estop?"TRIGGERED":"CLEAR"):r.estop?"TRIGGERED":"CLEAR");
+ const obstacle=r.obstacle??r.obstacle_detected;
+ set("blocked",(obstacle===undefined?"":obstacle?"DETECTED / ":"CLEAR / ")+display(r.blocked??b.blocked??"—"));
+ set("header",d.header??b.header);set("order",d.order_id??d.order??b.order);
+ set("latch",b.latched===undefined?"—":b.latched?"LOCKED":"CLEAR");
+ set("lease",milliseconds(d.command_age_ms??b.command_age_ms)+" / "+milliseconds(b.lease_remaining_ms));
+ for(const [id,v] of Object.entries(counts(data,events)))set(id,v);
+ by("count").textContent=" · "+(data.total_events??events.length)+" events";
+ const sl=by("scenarios");sl.replaceChildren();
+ labels.forEach((label,i)=>{let s=document.createElement("div");s.className="scenario";let txt=document.createElement("span");txt.textContent=String.fromCharCode(65+i)+" · "+label;let flag=document.createElement("strong");const result=data.scenario_results?.find(x=>x.scenario===String.fromCharCode(65+i));let observed=events.some(x=>reasonCode(x)===reasons[i]);flag.textContent=result?(result.passed?"PASS":"FAIL"):!data.scenario_results&&observed?"OBSERVED":"—";flag.className=result?(result.passed?"ok":"bad"):observed?"tone":"muted";s.append(txt,flag);sl.append(s)});
+ const extra=data.scenario_results?.find(x=>x.scenario==="H");
+ set("supplementalFreeze","H · Supplemental freeze verification: "+(extra?(extra.passed?"PASS":"FAIL"):"not recorded"));
+ const tbody=by("timeline");tbody.replaceChildren();
+ for(const e of [...events].reverse()){
+  if(!showHeartbeats&&(["heartbeat","telemetry"].includes(oldType(e))||["heartbeat","telemetry"].includes(eventType(e))))continue;
+  const row=document.createElement("tr"),state=e.safety_state||e.new_state||e.state||"—";
+  cell(row,eventIndex(e));cell(row,stamp(e));cell(row,source(e));cell(row,state,state);cell(row,e.decision?e.decision+" / "+eventType(e):eventType(e));
+  cell(row,reasonCode(e)||e.label||[oldType(e),e.process].filter(Boolean).join(" / "));tbody.append(row)
+ }
+ enableControls(data)
+}
+by("toggle").addEventListener("click",()=>{showHeartbeats=!showHeartbeats;by("toggle").textContent=showHeartbeats?"Hide heartbeats":"Show heartbeats";if(current)render(current)});
+async function poll(){
+ try{let response=await fetch("/api/state",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();apiOnline=true;render(data);by("viewMode").textContent=data.running?"LIVE LOCAL SIMULATION":"SIMULATION COMPLETE"}
+ catch(e){apiOnline=false;by("viewMode").textContent="DISCONNECTED";enableControls(current)}
+}
+async function submitAction(action){
+ if(!enableControls(current))return;busy=true;enableControls(current);by("actionNote").textContent="Submitting simulator action…";
+ try{const csrf=by("bridgeCsrf").content||"";
+ const response=await fetch("/api/action",{method:"POST",headers:{"Content-Type":"application/json","X-Bridge-CSRF":csrf},body:JSON.stringify({action})});const answer=await response.json();
+ by("actionNote").textContent=response.ok?"Submitted. See the native decision and timeline for the actual result.":(answer.message||"Action rejected by dashboard.");
+ }catch(e){by("actionNote").textContent="Local request failed. No result is claimed."}
+ finally{busy=false;await poll()}
+}
+for(const id of actionIds)by(id).addEventListener("click",()=>submitAction(id));
+if(offline){
+ by("viewMode").textContent="RECORDED TEST EVIDENCE";by("replay").style.display="block";
+ const events=offline.events||[];const slider=by("seek");slider.max=events.length;slider.value=events.length;let timer=null;
+ function seek(n){const ev=events.slice(0,n);const bridge=n===events.length?(offline.bridge||{}):(ev.filter(e=>e.source==="bridge"||source(e)==="bridge").at(-1)||{});const robot=n===events.length?(offline.robot||{}):(ev.filter(e=>e.source==="robot"||source(e)==="robot").at(-1)||{});const verified=(offline.scenario_results||[]).filter(x=>(x.evidence_event_indices||[]).every(i=>i<=eventIndex(ev.at(-1)||{})));render({...offline,summary:n===events.length?offline.summary:null,events:ev,bridge,robot,scenario_results:verified,total_events:n===events.length?(offline.total_events??n):n});by("replayPos").textContent=n+"/"+events.length+" retained events";slider.value=n}
+ slider.addEventListener("input",()=>{if(timer){clearInterval(timer);timer=null;by("play").textContent="▶ Replay evidence"}seek(Number(slider.value))});
+ by("play").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;by("play").textContent="▶ Replay evidence";return}seek(0);by("play").textContent="Ⅱ Pause";timer=setInterval(()=>{let n=Number(slider.value)+1;seek(n);if(n>=events.length){clearInterval(timer);timer=null;by("play").textContent="▶ Replay evidence"}},110)});
+ seek(events.length)
+}else{enableControls(null);poll();setInterval(poll,400)}
+</script>
+</body>
+</html>

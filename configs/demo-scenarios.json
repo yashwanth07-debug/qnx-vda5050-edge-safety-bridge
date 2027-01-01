@@ -1,0 +1,9 @@
+[
+ {"id":"A","title":"Valid order","expect":"ORDER_ACCEPTED"},
+ {"id":"B","title":"Unsafe speed","expect":"UNSAFE_SPEED"},
+ {"id":"C","title":"Restricted zone","expect":"RESTRICTED_ZONE"},
+ {"id":"D","title":"Late command","expect":"LATE_COMMAND"},
+ {"id":"E","title":"Fleet connection loss","expect":"FLEET_TIMEOUT"},
+ {"id":"F","title":"Validated recovery","expect":"RECOVERY_VALIDATED_FRESH_ORDER_REQUIRED"},
+ {"id":"G","title":"Robot process failure and restart","expect":"ROBOT_PROCESS_EXIT"}
+]

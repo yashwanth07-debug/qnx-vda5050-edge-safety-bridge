@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build outputs
+qnx/bridge-linux
+qnx/bridge-qnx
+*.o
+*.so
+release/
+build/
+dist/
+
+# Local evidence runs
+evidence-qnx/
+*.tmp
+
+# Environments and editors
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

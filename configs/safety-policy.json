@@ -1,0 +1,23 @@
+{
+  "maximum_speed_mm_s": 800,
+  "maximum_command_age_ms": 2200,
+  "minimum_battery_percent": 25,
+  "fleet_timeout_ms": 900,
+  "robot_heartbeat_timeout_ms": 650,
+  "allowed_zones": [
+    "dock",
+    "aisle",
+    "pack"
+  ],
+  "restricted_zones": [
+    "restricted"
+  ],
+  "simulation_only": true,
+  "policy_version": "warehouse-demo-2",
+  "restart_limit": 2,
+  "restart_backoff_ms": 150,
+  "robot_restart_grace_ms": 100,
+  "order_rate_limit_per_second": 20,
+  "event_limit": 10000,
+  "restart_window": "explicit_isolated_simulation_session"
+}

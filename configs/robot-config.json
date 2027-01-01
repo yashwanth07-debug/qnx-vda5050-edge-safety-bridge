@@ -1,0 +1,46 @@
+{
+  "manufacturer": "demo",
+  "serialNumber": "sim-001",
+  "version": "2.1.0",
+  "mapId": "warehouse-demo",
+  "initialBattery": 85,
+  "heartbeats_ms": 150,
+  "nodes": {
+    "dock": [
+      110,
+      180
+    ],
+    "aisle": [
+      320,
+      180
+    ],
+    "pack": [
+      530,
+      180
+    ],
+    "restricted": [
+      320,
+      50
+    ]
+  },
+  "edges": [
+    [
+      "dock",
+      "aisle"
+    ],
+    [
+      "aisle",
+      "pack"
+    ],
+    [
+      "aisle",
+      "restricted"
+    ]
+  ],
+  "simulation_positions_m": {
+    "dock": 0,
+    "aisle": 1,
+    "pack": 2,
+    "restricted": 3
+  }
+}
